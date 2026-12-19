@@ -1,0 +1,1 @@
+"""QueryShield optimizer package."""
