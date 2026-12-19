@@ -27,7 +27,7 @@ QueryShield is a containerized, zero-trust SQL reverse proxy and asynchronous qu
                                                                 v
                                                     +-----------------------+-----------------------+
                                                      | Web Console (React)   | Optimizer REST API    |
-                                                     | localhost:3000        | localhost:8000        |
+                                                     | localhost:9095        | localhost:8000        |
                                                      +-----------------------+-----------------------+
 ```
 
@@ -82,7 +82,7 @@ docker compose ps
 
 All services have healthchecks. `proxy` and `optimizer` wait for healthy PostgreSQL and Redis instances. The `frontend` console waits for a healthy optimizer. The database volume is initialized once; to reseed from scratch use `docker compose down -v` and then start again.
 
-Open the web console at **http://localhost:3000**. It is the primary interface; Swagger UI and ReDoc are disabled.
+Open the web console at **http://localhost:9095**. It is the primary interface; Swagger UI and ReDoc are disabled.
 
 Service endpoints:
 
@@ -92,7 +92,7 @@ Service endpoints:
 | Redis | `localhost:6379` | Decision cache, token buckets, slow queue |
 | QueryShield proxy | `localhost:5433` | Client-facing PostgreSQL wire protocol |
 | Optimizer API | `localhost:8000` | Recommendations, apply, stats, health |
-| Web Console | `localhost:3000` | Custom React operations dashboard |
+| Web Console | `localhost:9095` | Custom React operations dashboard |
 
 Default database credentials are `queryshield` / `queryshield`, database `queryshield`. Change them in `.env` for any non-local deployment.
 
@@ -157,7 +157,7 @@ Rate limiting uses an atomic Redis token bucket per client IP. Excess requests r
 
 ## Web Console
 
-Open **http://localhost:3000** for the custom operations dashboard. It replaces Swagger UI as the primary interface and provides:
+Open **http://localhost:9095** for the custom operations dashboard. It replaces Swagger UI as the primary interface and provides:
 
 - Live service health, query counters, blocked threats, queue depth, and optimizer status
 - Searchable/filterable recommendations with SQL, EXPLAIN plan nodes, cost, and index details

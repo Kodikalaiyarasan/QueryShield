@@ -42,8 +42,8 @@ class Settings(BaseSettings):
 
     worker_poll_timeout_seconds: int = 5
     optimization_lock_ttl_seconds: int = 300
-    cors_origins: str = "http://localhost:3000,http://localhost:5173"
-    gui_base_url: str = "http://localhost:3000"
+    cors_origins: str = "http://localhost:9095,http://localhost:5173"
+    gui_base_url: str = "http://localhost:9095"
 
     @property
     def redis_url(self) -> str:
